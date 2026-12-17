@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "upgrade",
+      "type": "npm",
+      "script": "upgrade",
+      "problemMatcher": []
+    },
+    {
+      "label": "upgrade-check",
+      "type": "npm",
+      "script": "upgrade:check",
+      "problemMatcher": []
+    }
+  ]
+}
