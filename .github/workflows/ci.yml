@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
 
 jobs:
   check:
@@ -46,6 +46,9 @@ jobs:
       - name: Test
         timeout-minutes: 5
         run: npm run test:run
+
+      - name: Test releases against a local Git remote
+        run: bash test/release.sh
 
       - name: Build
         run: npm run build
@@ -138,3 +141,10 @@ jobs:
         with:
           dsym_paths: ${{ runner.temp }}/MyApp.xcarchive
           dry_run: true
+
+  release:
+    needs: [check, e2e]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release.yml
