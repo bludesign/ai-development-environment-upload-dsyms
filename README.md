@@ -189,14 +189,13 @@ npm run full-check
 
 The runner executes `dist/index.js` without installing anything, so rebuild it with `npm run build` and commit it with every source change. CI fails when it is out of date. `node test/mock-server.ts --flaky` starts a stand-in for the control plane that drops and delays responses the way a proxy does.
 
-To release, tag the commit and move the major version tag:
+## Releases
 
-```bash
-git tag v1.0.0
-git tag -f v1
-git push origin v1.0.0
-git push -f origin v1
-```
+After the checks and both end-to-end tests pass on a push to `main`, CI publishes a GitHub Release with generated notes and moves `v1` to the tested commit. Pull requests and manual CI runs only run checks.
+
+The first automated release is `v1.0.1`. Each subsequent release increments the patch number of the highest stable `v1.x.y` tag. Use `@v1` to follow updates or pin a specific version such as `@v1.0.1`.
+
+If publishing fails, rerun the failed job in the original CI run. It reuses the version tag for that commit and skips publication if the release already exists. Runs for commits that are no longer at the tip of `main` skip the release.
 
 ## License
 
