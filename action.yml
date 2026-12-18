@@ -8,10 +8,10 @@ branding:
 inputs:
   url:
     description: Origin of the control plane, such as https://aide.example.com. Not needed with dry_run.
-    required: true
+    required: false
   api_key:
     description: API key (aide_…) from System → API Keys, sent as X-API-Key. Store it as a secret. Not needed with dry_run.
-    required: true
+    required: false
   dsym_paths:
     description: >-
       Paths or glob patterns, one per line: .dSYM bundles, folders that contain them (such as an .xcarchive or its

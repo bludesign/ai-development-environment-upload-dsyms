@@ -11,7 +11,7 @@
   },
   "type": "module",
   "engines": {
-    "node": ">=24.16.0 <25"
+    "node": ">=26.15.1 <27"
   },
   "scripts": {
     "build": "node esbuild.config.mjs",
@@ -24,8 +24,8 @@
     "test:run": "vitest run",
     "full-check": "npm run format && npm run lint:fix && npm run type-check && npm run test:run && npm run build",
     "full-check:ci": "npm run format:check && npm run lint && npm run type-check && npm run test:run && npm run build",
-    "upgrade": "ncu -u --cooldown 48h && npm install --min-release-age=2 && npm upgrade --min-release-age=2",
-    "upgrade:check": "ncu --cooldown 48h"
+    "upgrade": "ncu -u --cooldown 48h --pre 0 && npm install --min-release-age=2 && npm upgrade --min-release-age=2",
+    "upgrade:check": "ncu --cooldown 48h --pre 0 --format cooldown"
   },
   "dependencies": {
     "@actions/core": "^3.0.1",
@@ -33,20 +33,22 @@
     "yazl": "^3.3.1"
   },
   "devDependencies": {
-    "@eslint/js": "^10",
-    "@types/node": "^24",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
     "@types/yauzl": "^3.4.0",
     "@types/yazl": "^3.3.1",
+    "@typescript/native": "npm:typescript@7.0.2",
     "esbuild": "0.28.2",
-    "eslint": "^10",
-    "npm-check-updates": "23.1.0",
-    "prettier": "3.9.8",
-    "typescript": "~6.0.3",
-    "typescript-eslint": "^8.70.1",
-    "vitest": "5.0.1",
+    "eslint": "^10.17.0",
+    "npm-check-updates": "23.1.1",
+    "prettier": "3.10.3",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "5.1.2",
     "yauzl": "^3.4.0"
   },
   "allowScripts": {
-    "esbuild@0.28.2": true
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": false
   }
 }
